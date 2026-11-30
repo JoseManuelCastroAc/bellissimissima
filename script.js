@@ -510,6 +510,19 @@ function updateLyricsAccess(available) {
   }
 }
 
+function renderSpanish(element, line) {
+  const secondVoiceStart = line.id === 28 ? line.es.lastIndexOf(" (") : -1;
+  if (secondVoiceStart === -1) {
+    element.textContent = line.es;
+    return;
+  }
+
+  const secondVoice = document.createElement("small");
+  secondVoice.className = "second-voice";
+  secondVoice.textContent = line.es.slice(secondVoiceStart + 1);
+  element.replaceChildren(line.es.slice(0, secondVoiceStart + 1), secondVoice);
+}
+
 function renderLine(index) {
   if (renderedIndex === index) return;
   if (renderedIndex >= 0) lineButtons[renderedIndex]?.removeAttribute("aria-current");
@@ -517,7 +530,7 @@ function renderLine(index) {
 
   const line = LYRICS[index] ?? LYRICS[0];
   italian.textContent = line.it;
-  spanish.textContent = line.es;
+  renderSpanish(spanish, line);
   setArtwork(index);
 
   if (index < 0) return;
@@ -592,7 +605,7 @@ const lineButtons = LYRICS.map((line) => {
   original.textContent = line.it;
   const translation = document.createElement("span");
   translation.className = "translation";
-  translation.textContent = line.es;
+  renderSpanish(translation, line);
 
   button.append(translation, original);
   item.append(button);
