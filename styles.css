@@ -296,18 +296,17 @@ h1 .heart {
 .spanish {
   margin: 0;
   color: var(--primary);
-  font-size: clamp(1.24rem, 4.6vw, 1.8rem);
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: clamp(1.4rem, 5vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.25;
 }
 
 .italian {
   margin: .5rem auto 0;
   color: var(--secondary);
-  font-size: clamp(1.4rem, 5vw, 2.1rem);
-  font-weight: 600;
-  letter-spacing: -.025em;
-  line-height: 1.25;
+  font-size: clamp(1.05rem, 3.8vw, 1.45rem);
+  line-height: 1.35;
 }
 
 .stage-note {
@@ -367,12 +366,14 @@ h1 .heart {
 }
 
 .lyric-line .translation {
-  color: var(--secondary);
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .lyric-line [lang="it"] {
   margin-top: .3rem;
-  font-weight: 580;
+  color: var(--secondary);
+  font-size: .9em;
   line-height: 1.45;
 }
 
@@ -383,10 +384,6 @@ h1 .heart {
 
 .lyric-line[aria-current="true"] {
   border-inline-start-color: var(--moon);
-}
-
-.lyric-line:hover .translation, .lyric-line[aria-current="true"] .translation {
-  color: var(--primary);
 }
 
 .lyric-line:focus-visible {
@@ -520,7 +517,7 @@ h1 .heart {
   text-align: center;
 }
 
-@media (max-height: 640px) {
+@media (max-height: 800px) {
   .masthead-inner {
     min-height: 3.25rem;
   }
@@ -530,7 +527,7 @@ h1 .heart {
   }
 
   .hero {
-    width: min(100%, 56vh);
+    width: min(100%, max(12rem, calc(80vh - 9rem)));
   }
 
   .verse {
@@ -540,6 +537,12 @@ h1 .heart {
 
   .verse::before {
     margin-block-end: .65rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .player {
+    position: static;
   }
 }
 
