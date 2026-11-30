@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070D1B">
+  <meta name="description" content="Para mi bubu. Escucha Bellissimissima, de Alfa, con letra sincronizada en español e italiano.">
+  <title>Bubu bellissimissima ♥</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="signature">Bubu <span lang="it">bellissimissima</span> <span class="heart" aria-hidden="true">♥</span></p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="stage" id="stage" aria-labelledby="song-title">
+      <div class="hero">
+        <div class="artwork" aria-hidden="true">
+          <div class="moon-scene" id="moon-scene">
+            <span class="orbit orbit-wide"></span>
+            <span class="orbit orbit-narrow"></span>
+            <span class="crescent"></span>
+            <span class="star star-large"></span>
+            <span class="star star-small"></span>
+            <span class="star star-distant"></span>
+          </div>
+          <div class="section-art" id="section-art"></div>
+        </div>
+        <div class="hero-caption">
+          <h1 id="song-title" lang="it">bellissimissima<span class="heart" aria-hidden="true">♥</span></h1>
+          <p class="dedication">Para mi bubu</p>
+        </div>
+      </div>
+      <div class="verse" id="verse">
+        <p class="spanish" id="current-es"></p>
+        <p class="italian" id="current-it" lang="it"></p>
+        <p class="stage-note" id="stage-note">Pulsa reproducir para empezar.</p>
+      </div>
+    </section>
+
+    <section class="full-lyrics" id="full-lyrics" aria-labelledby="full-title" hidden>
+      <h2 id="full-title">Letra completa</h2>
+      <div class="lyrics-scroll" id="lyrics-scroll" tabindex="0" role="region" aria-labelledby="full-title">
+        <ol class="lyrics-list" id="lyrics-list"></ol>
+      </div>
+    </section>
+    <div class="lyrics-action">
+      <button class="lyrics-toggle" id="lyrics-toggle" type="button" aria-controls="full-lyrics" aria-expanded="false">
+        <span class="list-icon" aria-hidden="true"></span>
+        <span id="lyrics-toggle-label">Ver letra completa</span>
+      </button>
+    </div>
+    <noscript><p class="noscript">Activa JavaScript para usar el reproductor y leer la letra sincronizada.</p></noscript>
+  </main>
+
+  <footer class="player">
+    <div class="player-inner">
+      <p class="player-message" id="player-message" role="status" hidden></p>
+      <div class="transport">
+        <button class="play-button" id="play-button" type="button" aria-label="Reproducir" disabled>
+          <span class="play-icon" aria-hidden="true"></span>
+        </button>
+        <div class="timeline">
+          <input class="seek" id="seek" type="range" min="0" max="157.536" value="0" step="any"
+            aria-label="Posición en la canción" aria-valuetext="00:00 de 02:37" disabled>
+          <div class="times" aria-hidden="true">
+            <span id="elapsed">00:00</span>
+            <span id="duration">02:37</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <audio id="audio" src="./assets/bellissimissima.mp3" preload="metadata"></audio>
+  </footer>
+</body>
+</html>
